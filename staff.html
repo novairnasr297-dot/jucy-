@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جوسي | لوحة تحكم الموظفين والطلبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="staff.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">جوسي | JUICY</div>
+      <h1>بوابة الموظفين 👩‍💼</h1>
+      <p>أدخلي رمز الدخول لمتابعة الطلبات الجديدة وتفاصيل التوصيل والدفع</p>
+      <form id="loginForm">
+        <input type="password" id="pinInput" placeholder="رمز الدخول (الافتراضي: 1234)" required />
+        <button type="submit" class="btn-primary">دخول للوحة الطلبات</button>
+      </form>
+      <p class="login-error" id="loginError"></p>
+      <a href="index.html" class="back-link">← العودة لمتجر العملاء</a>
+    </div>
+  </div>
+
+  <!-- Staff Dashboard -->
+  <div class="dashboard hidden" id="dashboard">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-title">جوسي — إدارة الطلبات</span>
+          <span class="live-badge">● متصل</span>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn-outline" target="_blank">عرض المتجر 🛍️</a>
+          <button class="btn-danger" id="logoutBtn">تسجيل خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>إجمالي الطلبات</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card new">
+          <span>طلبات جديدة</span>
+          <strong id="statNew">0</strong>
+        </div>
+        <div class="stat-card processing">
+          <span>قيد التجهيز</span>
+          <strong id="statProcessing">0</strong>
+        </div>
+        <div class="stat-card revenue">
+          <span>إجمالي المبيعات</span>
+          <strong id="statRevenue">0 ج.م</strong>
+        </div>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="controls-bar">
+        <div class="filter-tabs" id="statusFilters">
+          <button class="filter-btn active" data-status="all">الكل</button>
+          <button class="filter-btn" data-status="جديد">جديد</button>
+          <button class="filter-btn" data-status="قيد التجهيز">قيد التجهيز</button>
+          <button class="filter-btn" data-status="تم التوصيل">تم التوصيل</button>
+          <button class="filter-btn" data-status="ملغي">ملغي</button>
+        </div>
+        <input type="text" id="orderSearch" class="search-input" placeholder="ابحث برقم الطلب، اسم العميل، أو الموبايل..." />
+      </section>
+
+      <!-- Orders List -->
+      <section class="orders-list" id="ordersList">
+        <!-- Orders injected by staff.js -->
+      </section>
+    </main>
+  </div>
+
+  <script src="staff.js"></script>
+</body>
+</html>
